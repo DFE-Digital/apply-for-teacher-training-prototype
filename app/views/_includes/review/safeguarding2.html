@@ -1,0 +1,45 @@
+{% set reasonLabels = {
+  criminal: "Criminal convictions or cautions",
+  misconduct: "Professional misconduct"
+} %}
+
+{% set safeguardingReasonsHtml %}
+  {% for reason in data.safeguardingReason %}
+    {% set label = reasonLabels[reason] or (reason | capitalize) %}
+    {% set detail = data["safeguarding" ~ (reason | capitalize) ~ "Detail"] %}
+    <h3 class="govuk-heading-s govuk-!-margin-0">{{ label | escape }}</h3><p class="govuk-body">{{ detail | escape }}</p>
+  {% endfor %}
+{% endset %}
+
+{{ govukSummaryList({
+  classes: "govuk-!-margin-bottom-6",
+  rows: [{
+    key: {
+      text: "Do you want to share any safeguarding issues?"
+    },
+    value: {
+      text: data.safeguarding | title
+    },
+    actions: {
+      items: [{
+        href: "/details/safeguarding/2",
+        text: ("" if numberOfApplicationsLeft < 4 else "Change"),
+        visuallyHiddenText: "whether you need to share something"
+      }]
+    }
+  }, {
+    key: {
+      text: "What safeguarding issues are you declaring?"
+    },
+    value: {
+      html: safeguardingReasonsHtml
+    },
+    actions: {
+      items: [{
+        href: "/details/safeguarding/2",
+        text: ("" if numberOfApplicationsLeft < 4 else "Change"),
+        visuallyHiddenText: "whether you need to share something"
+      }]
+    }
+  } if data.safeguardingReason.length ]
+}) }}

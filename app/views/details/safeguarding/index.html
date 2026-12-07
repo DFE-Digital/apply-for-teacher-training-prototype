@@ -16,29 +16,33 @@
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">{{ title }}</h1>
 
-      <p class="govuk-body">Teacher training providers need to check that it’s safe for you to work with children and young people.</p>
 
-      <!-- <p class="govuk-body">Providers will check:</p>
+      <p class="govuk-body">Teacher training providers need to check you’re suitable to work with children.</p>
+
+      <h2 class="govuk-heading-m">What you need to declare</h2>
+
+      <p class="govuk-body">You need to tell us about:</p>
 
       <ul class="govuk-list govuk-list--bullet">
-        <li>your criminal record in the UK and any other countries you’ve lived in recently</li>
-        <li>whether you’ve been banned from teaching or working with children</li>
-        <li>your professional behaviour, such as by asking for a reference from people you’ve worked with</li>
-      </ul> -->
+        <li>criminal convictions or cautions</li>
+        <li>professional misconduct</li>
+        <li>concerns about your suitability to work with children</li>
+      </ul>
 
-      <p class="govuk-body">If you receive an offer, training providers will check your references and do an enhanced Disclosure and Barring Service (DBS) check. If you’re outside the UK, they’ll ask you to get a criminal record check from your home country.</p>
+      <p class="govuk-body">Not all convictions or cautions will prevent you from training to be a teacher. If you're unsure whether you need to declare something, contact the training provider you’re applying to.</p>
 
-      <p class="govuk-body">Not all convictions or police cautions on a criminal record will stop you from training to be a teacher. <a href="https://www.gov.uk/tell-employer-or-college-about-criminal-record">Learn more about when you need to tell someone about your criminal record</a>.</p>
-
-      <p class="govuk-body">Talk to the providers you’re applying to for advice on whether any safeguarding issues will affect your application.</p>
+      <p class="govuk-body">If you receive and accept an offer, your provider will check your references and carry out an enhanced Disclosure and Barring Service (DBS) check. You’ll also need a criminal record check if you live outside the UK.</p>
 
       {% set safeguardingHtml %}
         {{ govukCharacterCount({
           name: "safeguardingDetail",
           value: data.safeguardingDetail,
           label: {
-            html: "Give any relevant information",
+            html: "Give details of your safeguarding issues",
             classes: "govuk-label--s"
+          },
+          hint: {
+              text: "Explain what happened and provide any information the training provider should know about."
           },
           maxwords: 400,
           rows: 8
@@ -52,13 +56,13 @@
           fieldset: {
             classes: "govuk-!-margin-top-7",
             legend: {
-              text: "Do you want to declare any safeguarding issues, such as a criminal record or professional misconduct?",
+              text: "Do you have any safeguarding issues to declare?",
               classes: "govuk-fieldset__legend--m"
             }
           },
           items: [{
             value: "yes",
-            text: "Yes, I want to share something",
+            text: "Yes",
             conditional: {
               html: safeguardingHtml
             }

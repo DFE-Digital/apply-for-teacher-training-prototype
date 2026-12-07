@@ -1,0 +1,139 @@
+{% extends "layouts/main.html" %}
+
+{% set primaryNavId = "details" %}
+
+{% set title = "Declare any safeguarding issues" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    href: "/details",
+    text: "Back to your details"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">{{ title }}</h1>
+
+
+      <p class="govuk-body">Teacher training providers need to check you’re suitable to work with children.</p>
+
+      <h2 class="govuk-heading-m">What you need to declare</h2>
+
+      <p class="govuk-body">You need to tell us about:</p>
+
+      <ul class="govuk-list govuk-list--bullet">
+        <li>criminal convictions or cautions</li>
+        <li>professional misconduct</li>
+        <li>concerns about your suitability to work with children</li>
+      </ul>
+
+      <p class="govuk-body">Not all convictions or cautions will prevent you from training to be a teacher. If you're unsure whether you need to declare something, contact the training provider you’re applying to.</p>
+
+      <p class="govuk-body">If you receive and accept an offer, your provider will check your references and carry out an enhanced Disclosure and Barring Service (DBS) check. You’ll also need a criminal record check if you live outside the UK.</p>
+
+      {% set criminalHtml %}
+        {{ govukCharacterCount({
+          name: "safeguardingCriminalDetail",
+          value: data.safeguardingCriminalDetail,
+          hint: {
+              text: "Explain what happened and provide any information the training provider should know about."
+          },
+          maxwords: 400,
+          rows: 8
+        }) }}
+      {% endset %}
+      {% set misconductHtml %}
+        {{ govukCharacterCount({
+          name: "safeguardingMisconductDetail",
+          value: data.safeguardingMisconductDetail,
+          hint: {
+              text: "Explain what happened and provide any information the training provider should know about."
+          },
+          maxwords: 400,
+          rows: 8
+        }) }}
+      {% endset %}
+      {% set otherHtml %}
+        {{ govukCharacterCount({
+          name: "safeguardingOtherDetail",
+          value: data.safeguardingOtherDetail,
+          hint: {
+              text: "Explain what happened and provide any information the training provider should know about."
+          },
+          maxwords: 400,
+          rows: 8
+        }) }}
+      {% endset %}
+
+
+      {% set safeguardingHtml %}
+        {{ govukCheckboxes({
+          name: "safeguardingReason",
+          values: data.safeguardingReason,
+          fieldset: {
+            legend: {
+              text: "What safeguarding issues are you declaring?",
+              isPageHeading: false,
+              classes: "govuk-fieldset__legend--s"
+            }
+          },
+          items: [
+            {
+              value: "criminal",
+              text: "Criminal convictions or cautions",
+              conditional: {
+                html: criminalHtml
+              }
+            },
+            {
+              value: "misconduct",
+              text: "Professional misconduct",
+              conditional: {
+                html: misconductHtml
+              }
+            },
+            {
+              value: "other",
+              text: "Other concerns about your suitability to work with children",
+              conditional: {
+                html: otherHtml
+              }
+            }
+          ]
+        }) }}
+      {% endset %}
+
+
+
+      <form action="/details/safeguarding/review2" method="post">
+        {{ govukRadios({
+          name: "safeguarding",
+          value: data.safeguarding,
+          fieldset: {
+            classes: "govuk-!-margin-top-7",
+            legend: {
+              text: "Do you have any safeguarding issues to declare?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [{
+            value: "yes",
+            text: "Yes",
+            conditional: {
+              html: safeguardingHtml
+            }
+          }, {
+            value: "no",
+            text: "No"
+          }]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

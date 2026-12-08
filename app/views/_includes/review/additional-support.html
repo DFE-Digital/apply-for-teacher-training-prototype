@@ -4,7 +4,7 @@
 {{ govukSummaryList({
   rows: [{
     key: {
-      text: "Do you want to ask for help to become a teacher?"
+      text: "Do you have a health condition or support need you want to tell providers about?"
     },
     value: {
       text: ("Yes" if data.additionalSupportNeeded else "No")
@@ -18,7 +18,7 @@
     }
   }, {
     key: {
-      text: "Relevant information"
+      text: "Details"
     },
     value: {
       html: data.additionalSupportDetail
